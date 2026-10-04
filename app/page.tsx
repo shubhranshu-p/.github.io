@@ -167,17 +167,6 @@ export default function Home() {
     return () => document.removeEventListener("keydown", onEscape);
   }, [menuOpen]);
 
-  function toggleTheme() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* Theme still works without storage. */
-    }
-  }
-
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL);
@@ -243,20 +232,6 @@ export default function Home() {
             ))}
           </nav>
           <div className="header-actions">
-            <button
-              className="theme-button icon-button"
-              type="button"
-              onClick={toggleTheme}
-            >
-              <span className="theme-sun">
-                <Icon name="sun" />
-                <span className="sr-only">Switch to light theme</span>
-              </span>
-              <span className="theme-moon">
-                <Icon name="moon" />
-                <span className="sr-only">Switch to dark theme</span>
-              </span>
-            </button>
             <a
               className="header-resume"
               href={RESUME}
@@ -290,17 +265,24 @@ export default function Home() {
               <span className="status-dot" /> Java backend developer
             </p>
             <h1 id="intro-title">
-              Thoughtful code.
+              Shubhranshu
               <br />
-              Dependable
-              <br />
-              <em>systems.</em>
+              <span>Sudeepta Panda.</span>
             </h1>
-            <p className="intro">
-              I’m <strong>Shubhranshu Sudeepta Panda</strong>, a Computer
-              Science graduate drawn to the details behind great software. My
-              focus: Java, Spring Boot, and well-designed APIs.
+            <p className="hero-tagline">
+              The curiosity to explore.
+              <br />
+              The focus to build.
             </p>
+            <p className="intro">
+              Computer Science graduate from VIT–AP, focused on Java, Spring
+              Boot, and the systems behind thoughtful software.
+            </p>
+            <div className="hero-stack">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>REST APIs</span>
+            </div>
             <div className="hero-actions">
               <a className="button primary" href="#projects">
                 Explore my work <Icon name="arrow" size={19} />
@@ -316,7 +298,7 @@ export default function Home() {
           </div>
           <div className="hero-visual">
             <div className="portrait-topline">
-              <span>THE PERSON BEHIND THE CODE</span>
+              <span>A LITTLE CODE. A LOT OF CURIOSITY.</span>
               <Icon name="spark" size={18} />
             </div>
             <div className="portrait-frame">
@@ -326,7 +308,7 @@ export default function Home() {
                 width={1024}
                 height={1024}
                 priority
-                sizes="(max-width: 700px) 88vw, 38vw"
+                sizes="(max-width: 820px) 88vw, 38vw"
               />
               <span className="portrait-corner corner-one" />
               <span className="portrait-corner corner-two" />

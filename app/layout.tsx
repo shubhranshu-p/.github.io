@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Serif } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -7,19 +7,14 @@ const archivo = Archivo({
   subsets: ["latin"],
   display: "swap",
 });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#151815",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfcff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111a31" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -35,7 +30,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Shubhranshu Panda — Thoughtful code. Dependable systems.",
+    title: "Shubhranshu Panda — Java Backend Developer",
     description:
       "Java Backend Developer · Spring Boot · REST APIs · Planned projects and technical foundations.",
     url: "https://shubhranshupanda.dev",
@@ -53,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shubhranshu Panda — Java Backend Developer",
-    description: "Thoughtful code. Dependable systems.",
+    description: "Java · Spring Boot · REST APIs",
     images: ["/og.png"],
   },
   other: {
@@ -61,19 +56,12 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `(function(){var t='dark';try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.dataset.theme=t;})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className={`${archivo.variable} ${serif.variable}`}>
-        {children}
-      </body>
+    <html lang="en">
+      <body className={archivo.variable}>{children}</body>
     </html>
   );
 }
