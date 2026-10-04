@@ -2676,3 +2676,253 @@ h1 em {
     font-size: 9px;
   }
 }
+
+/* Readable type, with the same layout and colour system. */
+.brand-name {
+  font-size: 16px;
+}
+.brand-name > span {
+  font-size: 12px;
+}
+.header-inner nav,
+.header-resume {
+  font-size: 15px;
+}
+.eyebrow,
+.mini-label,
+.hero .eyebrow,
+.stack-strip .mini-label {
+  font-size: 12px;
+}
+.hero .intro {
+  font-size: 18px;
+  line-height: 1.75;
+  margin-top: 24px;
+}
+.hero-stack > span {
+  font-size: 14px;
+}
+.hero-actions {
+  flex-wrap: wrap;
+}
+.button,
+.text-link {
+  font-size: 16px;
+}
+.hero .location {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.portrait-topline {
+  font-size: 11px;
+}
+.portrait-label {
+  right: 22px;
+}
+.portrait-label > span:first-child {
+  font-size: 28px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.portrait-label > span:last-child {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+.hero-bottom {
+  font-size: 13px;
+}
+.hero-bottom > span {
+  font-size: 11px;
+}
+.section-heading > p,
+.about-intro,
+.contact-heading > div > p:last-child {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.project-meta {
+  font-size: 12px;
+}
+.project-subtitle {
+  font-size: 18px;
+}
+.project-description,
+.project-detail > p,
+.project-scope > p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.project-detail > span,
+.project-scope summary {
+  font-size: 15px;
+}
+.tags > span,
+.code-note {
+  font-size: 13px;
+}
+.art-tag,
+.diagram-node > span,
+.art-bottom,
+.event-art .illustration-caption,
+.ticket-label,
+.ticket-bottom,
+.seat-key {
+  font-size: 11px;
+}
+.art-bottom {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.diagram-node {
+  font-size: 13px;
+}
+.civic-core {
+  font-size: 15px;
+}
+.ticket-top > span:last-child {
+  font-size: 11px;
+}
+.skill-card h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.skill-card > p {
+  font-size: 15px;
+}
+.skill-top > span {
+  font-size: 12px;
+}
+.skill-tags > span {
+  font-size: 14px;
+  padding: 4px 10px;
+}
+.education .mini-label span {
+  font-size: 13px;
+}
+.education h3 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+.education > p:not(.mini-label) {
+  font-size: 17px;
+}
+.education-bottom {
+  font-size: 14px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.education-bottom strong {
+  font-size: 36px;
+}
+.education .foundation-note {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.achievement h3 {
+  font-size: 21px;
+}
+.achievement-content p {
+  font-size: 15px;
+}
+.achievement-host {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.certifications > p:not(.mini-label) {
+  font-size: 17px;
+  line-height: 1.65;
+  gap: 12px;
+  margin-top: 14px;
+}
+.certifications svg {
+  margin-top: 4px;
+}
+.contact-links {
+  flex-wrap: wrap;
+}
+.email-link {
+  font-size: 19px;
+}
+.socials {
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.socials a {
+  font-size: 16px;
+  gap: 10px;
+}
+.socials a:first-child > svg:first-child {
+  color: var(--accent);
+}
+.socials a:last-child > svg:first-child {
+  color: var(--blue);
+}
+.copy-status,
+.site-footer {
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 18px 24px;
+  }
+}
+@media (max-width: 700px) {
+  .brand-name {
+    font-size: 14px;
+  }
+  .brand-name > span {
+    font-size: 11px;
+  }
+  .hero .intro {
+    font-size: 17px;
+  }
+  .hero-actions {
+    gap: 16px;
+  }
+  .hero-actions .button,
+  .hero-actions .text-link {
+    font-size: 15px;
+  }
+  .hero .location {
+    font-size: 12px;
+  }
+  .hero-bottom {
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .hero-bottom > span {
+    font-size: 10px;
+    max-width: 145px;
+    text-align: right;
+  }
+  .portrait-label {
+    left: 20px;
+    right: 20px;
+  }
+  .portrait-label > span:first-child {
+    font-size: 26px;
+  }
+  .section-heading > p {
+    max-width: 100%;
+  }
+  .project-meta {
+    font-size: 11px;
+  }
+  .project-subtitle {
+    font-size: 17px;
+  }
+  .diagram-node {
+    font-size: 12px;
+  }
+  .education h3 {
+    font-size: 30px;
+  }
+  .email-link {
+    font-size: 16px;
+  }
+  .site-footer {
+    font-size: 12px;
+  }
+}

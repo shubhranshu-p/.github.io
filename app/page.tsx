@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const EMAIL = "shubhranshusudeeptapanda@gmail.com";
@@ -13,6 +13,19 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     right: <path d="M4 12h16m-6-6 6 6-6 6" />,
     down: <path d="M12 4v16m-6-6 6 6 6-6" />,
     download: <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" />,
+    github: (
+      <path
+        d="M9 19c-4.3 1.3-4.3-2.1-6-2.6m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.4-.4 7-1.7 7-7.5a5.9 5.9 0 0 0-1.7-4.1 5.4 5.4 0 0 0-.1-4.1S17.9-.2 15 1.8a14.3 14.3 0 0 0-6 0C6.1-.2 4.8.2 4.8.2a5.4 5.4 0 0 0-.1 4.1A5.9 5.9 0 0 0 3 8.4c0 5.8 3.6 7.1 7 7.5a3.4 3.4 0 0 0-1 2.6v3.9"
+        transform="translate(0 1) scale(1 .94)"
+      />
+    ),
+    linkedin: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+        <path d="M7.5 11v6M11.5 17v-6m0 3a3 3 0 0 1 6 0v3" />
+      </>
+    ),
     location: (
       <>
         <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
@@ -180,16 +193,6 @@ export default function Home() {
     copyTimer.current = setTimeout(() => setCopyStatus(""), 4000);
   }
 
-  function sendMail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    if (!name || !email || !message) return;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Portfolio enquiry from ${name}`)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`)}`;
-  }
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -269,11 +272,6 @@ export default function Home() {
               <br />
               <span>Sudeepta Panda.</span>
             </h1>
-            <p className="hero-tagline">
-              The curiosity to explore.
-              <br />
-              The focus to build.
-            </p>
             <p className="intro">
               Computer Science graduate from VIT–AP, focused on Java, Spring
               Boot, and the systems behind thoughtful software.
@@ -313,19 +311,9 @@ export default function Home() {
               <span className="portrait-corner corner-one" />
               <span className="portrait-corner corner-two" />
               <div className="portrait-label">
-                <span>Shubhranshu Panda</span>
+                <span>Shubhranshu Sudeepta Panda</span>
                 <span>Curious by nature. Developer by craft.</span>
               </div>
-            </div>
-            <div className="system-note">
-              <span className="system-icon">
-                <Icon name="layers" size={21} />
-              </span>
-              <div>
-                <span className="mini-label">Current focus</span>
-                <p>Good logic. Clear APIs. Solid foundations.</p>
-              </div>
-              <span className="system-status" aria-hidden="true" />
             </div>
           </div>
           <div className="hero-bottom">
@@ -361,9 +349,9 @@ export default function Home() {
         >
           <div className="section-heading" data-reveal>
             <div>
-              <p className="eyebrow">01 / Projects on the horizon</p>
+              <p className="eyebrow">01 / Projects</p>
               <h2 id="projects-title">
-                Ideas with <em>a purpose.</em>
+                My <em>projects.</em>
               </h2>
             </div>
             <p>
@@ -414,7 +402,6 @@ export default function Home() {
             <div className="project-copy">
               <div className="project-meta">
                 <span>01 / INCIDENT MANAGEMENT</span>
-                <span className="project-status">Planned project</span>
               </div>
               <h3>IncidentFlow</h3>
               <p className="project-subtitle">
@@ -514,7 +501,6 @@ export default function Home() {
             <div className="project-copy">
               <div className="project-meta">
                 <span>02 / EVENT BOOKING & TICKETING</span>
-                <span className="project-status">Planned project</span>
               </div>
               <h3>EventHub</h3>
               <p className="project-subtitle">A place for every reservation.</p>
@@ -559,11 +545,9 @@ export default function Home() {
           <div className="container">
             <div className="section-heading" data-reveal>
               <div>
-                <p className="eyebrow">02 / A little about me</p>
+                <p className="eyebrow">02 / Skills & credentials</p>
                 <h2 id="about-title">
-                  Curiosity meets
-                  <br />
-                  <em>technical thinking.</em>
+                  Technical <em>skills.</em>
                 </h2>
               </div>
               <div className="about-intro">
@@ -598,7 +582,7 @@ export default function Home() {
             <div className="credentials-grid" data-reveal>
               <article className="education" id="education">
                 <p className="mini-label">
-                  The foundation <span>2022 — 2026</span>
+                  Education <span>2022 — 2026</span>
                 </p>
                 <h3>
                   Vellore Institute of
@@ -618,7 +602,7 @@ export default function Home() {
               </article>
               <div className="recognition">
                 <article className="achievement">
-                  <p className="mini-label">A moment of recognition</p>
+                  <p className="mini-label">Recognition</p>
                   <div className="achievement-content">
                     <span className="rank">
                       67<sup>th</sup>
@@ -636,13 +620,13 @@ export default function Home() {
                   </p>
                 </article>
                 <div className="certifications">
-                  <p className="mini-label">Continuing to learn</p>
+                  <p className="mini-label">Certifications</p>
                   <p>
-                    <Icon name="check" size={16} /> Microsoft Certified: Azure
+                    <Icon name="check" size={20} /> Microsoft Certified: Azure
                     AI Fundamentals
                   </p>
                   <p>
-                    <Icon name="check" size={16} /> Oracle Cloud Infrastructure
+                    <Icon name="check" size={20} /> Oracle Cloud Infrastructure
                     2025 Foundations Associate
                   </p>
                 </div>
@@ -702,64 +686,19 @@ export default function Home() {
             </div>
             <div className="socials">
               <a href={GITHUB} target="_blank" rel="noreferrer">
-                GitHub <Icon name="arrow" size={16} />
+                <Icon name="github" size={23} /> GitHub{" "}
+                <Icon name="arrow" size={16} />
               </a>
               <a
                 href="https://linkedin.com/in/shubhranshupanda"
                 target="_blank"
                 rel="noreferrer"
               >
-                LinkedIn <Icon name="arrow" size={16} />
+                <Icon name="linkedin" size={23} /> LinkedIn{" "}
+                <Icon name="arrow" size={16} />
               </a>
             </div>
           </div>
-          <details className="contact-form">
-            <summary>
-              Prefer to write a message here? <span className="plus">+</span>
-            </summary>
-            <form onSubmit={sendMail}>
-              <div className="form-fields">
-                <label>
-                  Your name
-                  <input
-                    name="name"
-                    autoComplete="name"
-                    placeholder="Your name"
-                    required
-                    maxLength={100}
-                    pattern=".*\S.*"
-                  />
-                </label>
-                <label>
-                  Email address
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    required
-                    maxLength={254}
-                  />
-                </label>
-              </div>
-              <label>
-                Message
-                <textarea
-                  name="message"
-                  placeholder="Tell me about the role, idea, or collaboration…"
-                  rows={4}
-                  required
-                  maxLength={3000}
-                />
-              </label>
-              <div className="form-bottom">
-                <p>This opens a draft in your email app.</p>
-                <button className="button primary" type="submit">
-                  Open email draft <Icon name="arrow" size={18} />
-                </button>
-              </div>
-            </form>
-          </details>
         </section>
       </main>
       <footer className="site-footer container">
