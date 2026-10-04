@@ -13,6 +13,12 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     right: <path d="M4 12h16m-6-6 6 6-6 6" />,
     down: <path d="M12 4v16m-6-6 6 6 6-6" />,
     download: <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" />,
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </>
+    ),
     github: (
       <path
         d="M9 19c-4.3 1.3-4.3-2.1-6-2.6m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.4-.4 7-1.7 7-7.5a5.9 5.9 0 0 0-1.7-4.1 5.4 5.4 0 0 0-.1-4.1S17.9-.2 15 1.8a14.3 14.3 0 0 0-6 0C6.1-.2 4.8.2 4.8.2a5.4 5.4 0 0 0-.1 4.1A5.9 5.9 0 0 0 3 8.4c0 5.8 3.6 7.1 7 7.5a3.4 3.4 0 0 0-1 2.6v3.9"
@@ -206,11 +212,8 @@ export default function Home() {
             aria-label="Shubhranshu home"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="monogram">
-              sp<span>.</span>
-            </span>
             <span className="brand-name">
-              Shubhranshu Panda<span>Developer portfolio</span>
+              Shubhranshu Sudeepta Panda<span>Developer portfolio</span>
             </span>
           </a>
           <nav
@@ -235,6 +238,28 @@ export default function Home() {
             ))}
           </nav>
           <div className="header-actions">
+            <div className="header-socials" aria-label="Social profiles">
+              <a
+                className="icon-button"
+                href={GITHUB}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub"
+              >
+                <Icon name="github" size={22} />
+              </a>
+              <a
+                className="icon-button"
+                href="https://linkedin.com/in/shubhranshupanda"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
+              >
+                <Icon name="linkedin" size={22} />
+              </a>
+            </div>
             <a
               className="header-resume"
               href={RESUME}
@@ -684,20 +709,9 @@ export default function Home() {
                 {copyStatus}
               </span>
             </div>
-            <div className="socials">
-              <a href={GITHUB} target="_blank" rel="noreferrer">
-                <Icon name="github" size={23} /> GitHub{" "}
-                <Icon name="arrow" size={16} />
-              </a>
-              <a
-                href="https://linkedin.com/in/shubhranshupanda"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="linkedin" size={23} /> LinkedIn{" "}
-                <Icon name="arrow" size={16} />
-              </a>
-            </div>
+            <a className="button primary compose-mail" href={`mailto:${EMAIL}`}>
+              <Icon name="mail" size={21} /> Write to me
+            </a>
           </div>
         </section>
       </main>
