@@ -20,7 +20,7 @@ html {
 
 body {
   min-height: 100vh;
-  border: clamp(6px, 1vw, 12px) solid var(--border);
+  border: clamp(4px, 0.7vw, 8px) solid var(--border);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
