@@ -1,26 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4-latin-wght-normal.woff2",
+  variable: "--font-serif",
+  weight: "200 900",
   display: "swap",
 });
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfcff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111a31" },
-  ],
+  themeColor: "#fdfcfa",
+  colorScheme: "only light",
 };
 
 export const metadata: Metadata = {
-  title: "Shubhranshu Sudeepta Panda — Java Backend Developer",
+  title: "Shubhranshu Sudeepta Panda",
   description:
-    "Java backend developer and Computer Science graduate from VIT–AP. Explore Shubhranshu Panda’s planned projects, Spring Boot skills, and approach to thoughtful software.",
+    "Computer Science graduate from VIT-AP University working in Java and Spring Boot. Projects, résumé and contact links.",
   authors: [
     { name: "Shubhranshu Sudeepta Panda", url: "https://shubhranshupanda.dev" },
   ],
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Shubhranshu Panda — Java Backend Developer",
+    title: "Shubhranshu Sudeepta Panda",
     description:
-      "Java Backend Developer · Spring Boot · REST APIs · Planned projects and technical foundations.",
+      "Computer Science graduate from VIT-AP University working in Java and Spring Boot.",
     url: "https://shubhranshupanda.dev",
     siteName: "Shubhranshu Panda",
     images: [
@@ -40,15 +40,16 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Shubhranshu Panda — Java Backend Developer",
+        alt: "Shubhranshu Sudeepta Panda",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shubhranshu Panda — Java Backend Developer",
-    description: "Java · Spring Boot · REST APIs",
+    title: "Shubhranshu Sudeepta Panda",
+    description:
+      "Computer Science graduate from VIT-AP University working in Java and Spring Boot.",
     images: ["/og.png"],
   },
   other: {
@@ -61,7 +62,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={archivo.variable}>{children}</body>
+      <body className={sourceSerif.variable}>{children}</body>
     </html>
   );
 }
