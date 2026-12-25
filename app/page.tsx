@@ -130,7 +130,7 @@ export default function Home() {
         </section>
 
         <section>
-          <h2>Achievements and certifications</h2>
+          <h2>Achievements</h2>
           <ul>
             <li>Ranked 67th globally in PromptWars x Global Prompt Challenge</li>
             <li>
